@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechGadget - Products</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        :root {
+            --primary-color: #3a86ff;
+            --secondary-color: #8338ec;
+            --accent-color: #ff006e;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --gray-color: #6c757d;
+            --success-color: #38b000;
+        }
+        
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .cart-icon {
+            position: relative;
+            margin-left: 30px;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        /* Products Section */
+        .products-section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--dark-color);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        
+        .product-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .product-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .product-rating i {
+            color: #ffc107;
+            margin-right: 2px;
+        }
+        
+        .product-rating span {
+            color: var(--gray-color);
+            font-size: 14px;
+            margin-left: 5px;
+        }
+        
+        .product-description {
+            color: var(--gray-color);
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2a6bc8;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* Product Details Page */
+        .product-details-page {
+            display: none;
+            padding: 80px 0;
+        }
+        
+        .product-details-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+        
+        .product-image-container {
+            position: relative;
+        }
+        
+        .product-image-large {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        
+        .product-details h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        .price {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .product-rating {
+            margin-bottom: 20px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .reviews-section h2 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+        
+        .review-form {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .review-form h3 {
+            margin-bottom: 20px;
+            color: var(--dark-color);
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(58, 134, 255, 0.1);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .star-rating {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .star-rating i {
+            font-size: 24px;
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+        
+        .star-rating i:hover,
+        .star-rating i.fas {
+            color: #ffc107;
+            transform: scale(1.1);
+        }
+        
+        .reviews-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .review-item {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #f0f0f0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .review-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+            border: 2px solid var(--primary-color);
+        }
+        
+        .review-meta {
+            flex: 1;
+        }
+        
+        .review-meta strong {
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+        }
+        
+        .review-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .review-rating i {
+            color: #ffc107;
+        }
+        
+        .review-rating span {
+            color: var(--gray-color);
+            font-size: 14px;
+        }
+        
+        .review-text {
+            color: var(--dark-color);
+            line-height: 1.6;
+            font-size: 15px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 80px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: var(--gray-color);
+            text-decoration: none;
+            line-height: 1.6;
+        }
+        
+        .footer-section a:hover {
+            color: var(--primary-color);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            text-align: center;
+            color: var(--gray-color);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-links {
+                margin-top: 20px;
+            }
+            
+            .product-details-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">Tech<span>Gadget</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html" class="active">Products</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Products Section -->
+    <section class="products-section container">
+        <h1 class="section-title">All Products</h1>
+        <div class="products-grid" id="products-grid">
+            <!-- Products will be dynamically added here -->
+        </div>
+    </section>
+
+    <!-- Product Details Page -->
+    <section id="product-details-page" class="product-details-page container">
+        <div class="product-details-container">
+            <div class="product-image-container">
+                <img id="detail-product-img" class="product-image-large" src="" alt="Product Image">
+            </div>
+            <div class="product-details">
+                <h1 id="detail-product-title">Product Title</h1>
+                <div class="price" id="detail-product-price">$999.99</div>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span>(4.5) 128 Reviews</span>
+                </div>
+                <p class="product-description" id="detail-product-description">
+                    This is a detailed description of the product. It includes all the features, specifications, and benefits of using this product. It is designed to provide potential buyers with all the information they need to make an informed purchase decision.
+                </p>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="add-to-cart-detail">Add to Cart</button>
+                    <button class="btn btn-secondary" id="buy-now">Buy Now</button>
+                </div>
+
+                <!-- Reviews Section -->
+                <div class="reviews-section">
+                    <h2>Customer Reviews</h2>
+                    <div class="review-form">
+                        <h3>Add Your Review</h3>
+                        <form id="review-form">
+                            <div class="form-group">
+                                <label for="reviewer-name">Name</label>
+                                <input type="text" id="reviewer-name" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="review-rating">Rating</label>
+                                <div class="star-rating" id="star-rating">
+                                    <i class="far fa-star" data-rating="1"></i>
+                                    <i class="far fa-star" data-rating="2"></i>
+                                    <i class="far fa-star" data-rating="3"></i>
+                                    <i class="far fa-star" data-rating="4"></i>
+                                    <i class="far fa-star" data-rating="5"></i>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="review-text">Review</label>
+                                <textarea id="review-text" placeholder="Write your review..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Submit Review</button>
+                        </form>
+                    </div>
+                    <div id="reviews-list"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TechGadget</h3>
+                    <p>Your one-stop shop for the latest technology and gadgets. We offer quality products at competitive prices with excellent customer service.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="index.html">Home</a></p>
+                    <p><a href="products.html">Products</a></p>
+                    <p><a href="#contact">Contact</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@techgadget.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Tech Street, Silicon Valley, CA</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TechGadget. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample product data
+        const products = [
+            {
+                id: 1,
+                name: "Wireless Headphones",
+                price: 200.00,
+                image: "img/headphone1.jpg",
+                video: "img/headphone10.mp4",
+                description: "Experience immersive sound with these premium wireless headphones featuring active noise cancellation, 30-hour battery life, and premium comfort for all-day wear.",
+                longDescription: "<p>These wireless noise-canceling headphones deliver <strong>studio-quality audio</strong> with deep bass and clear highs. The comfortable memory-foam earcups and lightweight construction make them ideal for long listening sessions. Built-in microphones support crystal-clear calls and voice assistant commands.</p><p><strong>Why Choose These Headphones?</strong></p><ul><li>Experience unparalleled sound isolation and comfort</li><li>Perfect for travel, work, or leisure</li><li>Advanced noise cancellation technology</li></ul>",
+                specs: [
+                    "Active Noise Cancellation (ANC)",
+                    "Up to 30 hours battery life",
+                    "Bluetooth 5.2",
+                    "Fast charge: 10 min = 5 hours playback",
+                    "Includes: Charging cable, Carry case"
+                ],
+                rating: 4.5
+            },
+            {
+                id: 2,
+                name: "iphone 16 Pro Max",
+                price: 1099.99,
+                image: "img/iphone.jpg",
+                video: "img/iphone2.mp4",
+                description: "The latest flagship smartphone with a 6.7-inch Super Retina XDR display, A15 Bionic chip, and professional-grade camera system for stunning photos and videos.",
+                longDescription: "<p>Featuring <strong>industry-leading performance</strong> and a pro-grade camera system, this smartphone captures stunning photos and 4K video. The durable glass and aluminum frame, plus advanced thermal design, make it both premium and robust for everyday use.</p><p><strong>Camera Highlights:</strong></p><ul><li>12MP triple-lens system</li><li>Night mode and ProRAW</li><li>Cinematic video stabilization</li></ul>",
+                specs: [
+                    "6.7-inch Super Retina XDR display",
+                    "A15 Bionic chip",
+                    "Pro camera system: 12MP triple-lens",
+                    "Storage options: 128/256/512GB",
+                    "IP68 water and dust resistance"
+                ],
+                rating: 4.8
+            },
+            {
+                id: 3,
+                name: "Smart Watch Series 5",
+                price: 399.99,
+                image: "img/smart.jpg",
+                video: "img/smart8.mp4",
+                description: "Stay connected and track your fitness with this advanced smartwatch featuring heart rate monitoring, GPS, blood oxygen sensor, and always-on retina display.",
+                longDescription: "<p>This smartwatch helps you monitor health metrics and stay connected on the go. With <strong>built-in GPS</strong> and robust fitness tracking, it supports multiple sports modes and provides actionable insights through the companion app.</p><p><strong>Health Features:</strong></p><ul><li>Heart rate and blood oxygen monitoring</li><li>ECG and fall detection</li><li>Sleep tracking and activity goals</li></ul>",
+                specs: [
+                    "Heart rate monitoring",
+                    "Built-in GPS",
+                    "Blood oxygen (SpO2) sensor",
+                    "Water resistant up to 50m",
+                    "Battery life: up to 36 hours"
+                ],
+                rating: 4.3
+            },
+            {
+                id: 4,
+                name: "Gaming Laptop Pro",
+                price: 1499.99,
+                image: "img/laptop.jpg",
+                video: "img/laptop4.mp4",
+                description: "Powerful gaming laptop with RTX 3070 graphics, 16GB RAM, 1TB SSD, and a 144Hz refresh rate display for the ultimate gaming experience.",
+                longDescription: "<p>Designed for <strong>demanding games and creative workloads</strong>, this laptop combines a high-refresh display with desktop-class graphics and fast storage. It includes advanced cooling and customizable RGB keyboard options.</p><p><strong>Performance Specs:</strong></p><ul><li>NVIDIA RTX 3070 for smooth gaming</li><li>144Hz IPS display for fluid visuals</li><li>Up to 16GB RAM and 1TB SSD</li></ul>",
+                specs: [
+                    "NVIDIA RTX 3070 GPU",
+                    "16GB DDR4 RAM",
+                    "1TB NVMe SSD",
+                    "15.6\" 144Hz IPS display",
+                    "RGB backlit keyboard"
+                ],
+                rating: 4.7
+            },
+            {
+                id: 5,
+                name: "4K Ultra HD Smart TV",
+                price: 799.99,
+                image: "img/tv.jpg",
+                video: "img/tv.mp4",
+                description: "55-inch 4K Ultra HD Smart TV with HDR, Dolby Vision, and built-in streaming apps for a cinematic viewing experience at home.",
+                longDescription: "<p>Enjoy <strong>cinematic picture quality</strong> with support for Dolby Vision and HDR10+. The smart platform includes popular streaming apps and smooth motion handling for fast-moving scenes.</p><p><strong>Smart Features:</strong></p><ul><li>Voice control with Alexa and Google Assistant</li><li>Built-in apps for Netflix, YouTube, etc.</li><li>4K UHD resolution with vibrant colors</li></ul>",
+                specs: [
+                    "55-inch 4K UHD panel",
+                    "HDR10+ and Dolby Vision",
+                    "Built-in streaming apps",
+                    "Multiple HDMI 2.1 inputs",
+                    "Voice assistant support"
+                ],
+                rating: 4.6
+            },
+            {
+                id: 6,
+                name: "Tablet Pro 11-inch",
+                price: 129.99,
+                image: "img/tablet.jpg",
+                video: "img/tablet.mp4",
+                description: "Lightweight 11-inch tablet with a high-resolution display, long battery life, and support for stylus input for productivity and creativity on the go.",
+                longDescription: "<p>This tablet features a <strong>vibrant Retina display</strong> and powerful A12 Bionic chip for smooth multitasking. The stylus support allows for precise drawing and note-taking, making it ideal for students and professionals alike.</p><p><strong>Key Benefits:</strong></p><ul><li>Lightweight and portable design</li><li>All-day battery life</li><li>Versatile for work and entertainment</li></ul>",
+                specs: [
+                    "11-inch Retina display",
+                    "A12 Bionic chip",
+                    "Up to 10 hours battery life",
+                    "Supports stylus input",
+                    "64GB storage"
+                ],
+                rating: 4.4
+            },
+            {
+                id: 7,
+                name: "Bluetooth Speaker",
+                price: 149.99,
+                image: "img/speaker.jpg",
+                video: "img/speaker.mp4",
+                description: "Portable Bluetooth speaker with 360-degree sound, waterproof design, and 12-hour battery life for music lovers on the go.",
+                longDescription: "<p>This compact speaker delivers <strong>powerful 360-degree sound</strong> with deep bass and clear highs. Its waterproof design and long battery life make it perfect for outdoor adventures, pool parties, or home use.</p><p><strong>Audio Features:</strong></p><ul><li>360-degree omnidirectional sound</li><li>Waterproof and dustproof (IP67)</li><li>Built-in microphone for calls</li></ul>",
+                specs: [
+                    "360-degree sound projection",
+                    "IP67 waterproof rating",
+                    "Up to 12 hours battery life",
+                    "Bluetooth 5.0 connectivity",
+                    "Voice assistant compatible"
+                ],
+                rating: 4.5
+            },
+            {
+                id: 8,
+                name: "Wireless Charger",
+                price: 49.99,
+                image: "img/charger.jpg",
+                video: "img/charger.mp4",
+                description: "Fast wireless charging pad with LED indicator, compatible with all Qi-enabled devices for convenient cable-free charging.",
+                longDescription: "<p>Charge your devices effortlessly with this <strong>fast wireless charger</strong>. The sleek design includes LED indicators and overheat protection for safe, efficient charging of smartphones and other Qi-compatible devices.</p><p><strong>Charging Benefits:</strong></p><ul><li>Fast wireless charging up to 10W</li><li>Universal Qi compatibility</li><li>Safe and efficient power delivery</li></ul>",
+                specs: [
+                    "10W fast wireless charging",
+                    "Qi standard compatibility",
+                    "LED charging indicator",
+                    "Overheat and overcurrent protection",
+                    "Compact and portable design"
+                ],
+                rating: 4.2
+            },
+            {
+                id: 9,
+                name: "Gaming Mouse",
+                price: 79.99,
+                image: "img/mouse.jpg",
+                video: "img/mouse.mp4",
+                description: "High-precision gaming mouse with customizable RGB lighting, programmable buttons, and ergonomic design for competitive gaming.",
+                longDescription: "<p>Enhance your gaming performance with this <strong>precision gaming mouse</strong>. Featuring customizable RGB lighting, programmable buttons, and ultra-precise tracking, it's designed for both casual and competitive gamers.</p><p><strong>Gaming Features:</strong></p><ul><li>High-precision optical sensor</li><li>Programmable buttons and DPI settings</li><li>Ergonomic design for comfort</li></ul>",
+                specs: [
+                    "16,000 DPI optical sensor",
+                    "RGB customizable lighting",
+                    "7 programmable buttons",
+                    "Ergonomic right-hand design",
+                    "USB wired connection"
+                ],
+                rating: 4.6
+            }
+        ];
+
+        // Sample reviews data
+        const sampleReviews = [
+            {
+                id: 1,
+                name: "Alex Johnson",
+                rating: 5,
+                date: "2023-10-15",
+                text: "Absolutely love this product! The sound quality is incredible and the noise cancellation works perfectly on my daily commute.",
+                avatar: "https://randomuser.me/api/portraits/men/32.jpg"
+            },
+            {
+                id: 2,
+                name: "Maria Garcia",
+                rating: 4,
+                date: "2023-10-10",
+                text: "Great product overall. The battery life is as advertised and they're very comfortable to wear for extended periods.",
+                avatar: "https://randomuser.me/api/portraits/women/44.jpg"
+            },
+            {
+                id: 3,
+                name: "John Smith",
+                rating: 5,
+                date: "2023-10-08",
+                text: "Best purchase I've made this year. The build quality is excellent and the features are exactly what I was looking for.",
+                avatar: "https://randomuser.me/api/portraits/men/45.jpg"
+            },
+            {
+                id: 4,
+                name: "Sarah Wilson",
+                rating: 4,
+                date: "2023-10-05",
+                text: "Very satisfied with this product. It performs well and the customer service was helpful when I had questions.",
+                avatar: "https://randomuser.me/api/portraits/women/28.jpg"
+            },
+            {
+                id: 5,
+                name: "Mike Davis",
+                rating: 3,
+                date: "2023-10-01",
+                text: "Decent product but not quite what I expected. It works fine but there are some features I wish it had.",
+                avatar: "https://randomuser.me/api/portraits/men/67.jpg"
+            }
+        ];
+
+        // Cart functionality
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        updateCartCount();
+
+        function updateCartCount() {
+            const cartCount = document.getElementById('cart-count');
+            cartCount.textContent = cart.reduce((total, item) => total + item.quantity, 0);
+        }
+
+        // Render products
+        function renderProducts() {
+            const productsGrid = document.getElementById('products-grid');
+            productsGrid.innerHTML = '';
+
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.onclick = () => showProductDetails(product.id);
+
+                productCard.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">${product.name}</h3>
+                        <div class="product-price">$${product.price.toFixed(2)}</div>
+                        <div class="product-rating">
+                            ${generateStars(product.rating)}
+                            <span>(${product.rating})</span>
+                        </div>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-actions">
+                            <button class="btn btn-primary" onclick="event.stopPropagation(); addToCart(${product.id})">Add to Cart</button>
+                            <button class="btn btn-secondary" onclick="event.stopPropagation(); showProductDetails(${product.id})">View Details</button>
+                        </div>
+                    </div>
+                `;
+
+                productsGrid.appendChild(productCard);
+            });
+        }
+
+        function generateStars(rating) {
+            let stars = '';
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 !== 0;
+
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<i class="fas fa-star"></i>';
+            }
+
+            if (hasHalfStar) {
+                stars += '<i class="fas fa-star-half-alt"></i>';
+            }
+
+            const emptyStars = 5 - Math.ceil(rating);
+            for (let i = 0; i < emptyStars; i++) {
+                stars += '<i class="far fa-star"></i>';
+            }
+
+            return stars;
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    quantity: 1
+                });
+            }
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            alert('Product added to cart!');
+        }
+
+        // Show product details
+        function showProductDetails(productId) {
+            const product = products.find(p => p.id === productId);
+            
+            document.getElementById('detail-product-title').textContent = product.name;
+            document.getElementById('detail-product-price').textContent = `$${product.price.toFixed(2)}`;
+            document.getElementById('detail-product-img').src = product.image;
+            document.getElementById('detail-product-description').textContent = product.description;
+
+            // Update product rating
+            const ratingContainer = document.querySelector('#product-details-page .product-rating');
+            ratingContainer.innerHTML = generateStars(product.rating) + `<span>(${product.rating}) 128 Reviews</span>`;
+
+            // Hide products grid and show product details
+            document.querySelector('.products-section').style.display = 'none';
+            document.getElementById('product-details-page').style.display = 'block';
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+
+            // Load reviews
+            loadReviews(productId);
+        }
+
+        // Load reviews for product
+        function loadReviews(productId) {
+            const reviewsList = document.getElementById('reviews-list');
+            reviewsList.innerHTML = '';
+
+            // Filter reviews for this product (in a real app, this would come from backend)
+            const productReviews = sampleReviews.slice(0, 3); // Just show first 3 for demo
+
+            productReviews.forEach(review => {
+                const reviewElement = document.createElement('div');
+                reviewElement.className = 'review-item';
+                reviewElement.innerHTML = `
+                    <div class="review-header">
+                        <img src="${review.avatar}" alt="${review.name}" class="review-avatar">
+                        <div class="review-meta">
+                            <strong>${review.name}</strong>
+                            <div class="review-rating">
+                                ${generateStars(review.rating)}
+                                <span>${review.date}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">${review.text}</p>
+                `;
+                reviewsList.appendChild(reviewElement);
+            });
+        }
+
+        // Handle review form submission
+        document.getElementById('review-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('reviewer-name').value;
+            const rating = document.querySelector('.star-rating .fas').dataset.rating || 5;
+            const text = document.getElementById('review-text').value;
+
+            // In a real app, this would send to backend
+            alert('Thank you for your review!');
+            
+            // Reset form
+            this.reset();
+            document.querySelectorAll('.star-rating i').forEach(star => star.className = 'far fa-star');
+        });
+
+        // Star rating functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const starRating = document.getElementById('star-rating');
+            if (starRating) {
+                starRating.addEventListener('click', function(e) {
+                    if (e.target.tagName === 'I') {
+                        const rating = e.target.dataset.rating;
+                        document.querySelectorAll('.star-rating i').forEach((star, index) => {
+                            star.className = index < rating ? 'fas fa-star' : 'far fa-star';
+                        });
+                    }
+                });
+            }
+        });
+
+        // Initialize
+        renderProducts();
+    </script>
+</body>
+</html>

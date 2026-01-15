@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Market - Electronics E-Commerce</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Header with Navigation -->
+    <header>
+      <div class="container">
+        <nav class="navbar">
+          <a href="#home" class="logo">Dikkote<span>Hara</span></a>
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="products.html">Products</a></li>
+          </ul>
+          <div class="cart-icon" id="cart-icon">
+            <i class="fas fa-shopping-cart fa-lg"></i>
+            <span class="cart-count">0</span>
+          </div>
+          <div class="bars" id="bars">
+            <i class="fas fa-bars"></i>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-bg">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+        <div class="shape shape-5"></div>
+      </div>
+      <div class="container">
+        <h1>Latest Tech Gadgets</h1>
+        <p>
+          Discover the most innovative electronics and gadgets at the best
+          prices. From smartphones to smart home devices, we have everything you
+          need.
+        </p>
+        <a href="#products" class="btn">Shop Now</a>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="container">
+      <h2 class="section-title">Featured Products</h2>
+      <div class="products-grid" id="products-grid">
+        <!-- Products will be dynamically added here -->
+      </div>
+    </section>
+
+    <!-- Product Details Page (Initially Hidden) -->
+    <section id="product-details-page" class="container" style="display: none">
+      <div class="product-details-container">
+        <div class="product-image-container">
+          <div class="viewer" id="viewer">
+            <button class="nav-btn nav-prev" id="pd-prev" aria-label="Previous">
+              ◀
+            </button>
+            <div class="slides" id="pd-slides">
+              <div class="slide" data-type="image">
+                <img
+                  id="detail-product-img"
+                  class="product-image-large"
+                  src=""
+                  alt="Product Image"
+                />
+              </div>
+              <div class="slide" data-type="video">
+                <iframe
+                  id="detail-product-video"
+                  width="100%"
+                  height="100%"
+                  src="https://www.youtube.com/embed/9e1nPyHXCFQ"
+                  title="Product Video"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+            <button class="nav-btn nav-next" id="pd-next" aria-label="Next">
+              ▶
+            </button>
+          </div>
+        </div>
+        <div class="product-details">
+          <h1 id="detail-product-title">Product Title</h1>
+          <div class="price" id="detail-product-price">$999.99</div>
+          <div class="product-rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star-half-alt"></i>
+            <span>(4.5) 128 Reviews</span>
+          </div>
+          <p class="product-description" id="detail-product-description">
+            This is a detailed description of the product. It includes all the
+            features, specifications, and benefits of using this product. It is
+            designed to provide potential buyers with all the information they
+            need to make an informed purchase decision.
+          </p>
+          <div class="action-buttons">
+            <button class="btn btn-primary" id="add-to-cart-detail">
+              Add to Cart
+            </button>
+            <button class="btn btn-secondary" id="buy-now">Buy Now</button>
+          </div>
+
+          <!-- Reviews Section (unchanged) -->
+          <div class="reviews-section">
+            <h2>Customer Reviews</h2>
+            <div class="review-form">
+              <h3>Add Your Review</h3>
+              <form id="review-form">
+                <div class="form-group">
+                  <label for="reviewer-name">Name</label>
+                  <input
+                    type="text"
+                    id="reviewer-name"
+                    placeholder="Your Name"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="review-rating">Rating</label>
+                  <div class="star-rating" id="star-rating">
+                    <i class="far fa-star" data-rating="1"></i>
+                    <i class="far fa-star" data-rating="2"></i>
+                    <i class="far fa-star" data-rating="3"></i>
+                    <i class="far fa-star" data-rating="4"></i>
+                    <i class="far fa-star" data-rating="5"></i>
+                  </div>
+                  <input type="hidden" id="rating-value" value="0" />
+                </div>
+                <div class="form-group">
+                  <label for="review-text">Your Review</label>
+                  <textarea
+                    id="review-text"
+                    rows="4"
+                    placeholder="Share your experience with this product..."
+                    required
+                  ></textarea>
+                </div>
+                <button type="submit" class="btn">Submit Review</button>
+              </form>
+            </div>
+            <div class="reviews-list" id="reviews-list">
+              <!-- Reviews will be dynamically added here -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-full-description" id="product-full-description">
+        <h2>Product Description</h2>
+        <div class="content">
+          <p id="detail-product-long-description">
+            This area contains an extended product description: detailed
+            specifications, materials, dimensions, included items, warranty
+            information, usage tips, and any other important notes that help
+            customers understand the product fully.
+          </p>
+          <ul id="detail-product-specs">
+            <li>
+              <strong>Specifications:</strong> CPU, RAM, Storage, Battery, etc.
+            </li>
+            <li><strong>Dimensions:</strong> Height × Width × Depth</li>
+            <li><strong>Materials:</strong> Aluminum, Glass, Plastic</li>
+            <li><strong>Warranty:</strong> 1 year manufacturer warranty</li>
+            <li>
+              <strong>In the box:</strong> Product, Charger, Quick Start Guide,
+              Warranty Card
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const slides = document.getElementById("pd-slides");
+          const slideEls = Array.from(slides.children);
+          const prev = document.getElementById("pd-prev");
+          const next = document.getElementById("pd-next");
+          const thumbs = Array.from(
+            document.querySelectorAll("#pd-thumbs .thumb")
+          );
+          let idx = 0;
+          function show(i) {
+            if (i < 0) i = slideEls.length - 1;
+            if (i >= slideEls.length) i = 0;
+            idx = i;
+            slides.style.transform = `translateX(${-idx * 100}%)`;
+            thumbs.forEach((t) => t.classList.remove("active"));
+            if (thumbs[idx]) thumbs[idx].classList.add("active");
+            // pause video when not active
+            slideEls.forEach((s, i2) => {
+              const v = s.querySelector("video");
+              const iframe = s.querySelector("iframe");
+              if (v && i2 !== idx) {
+                v.pause();
+                v.currentTime = 0;
+              }
+              if (iframe && i2 !== idx) {
+                /* nothing to do for iframe */
+              }
+            });
+          }
+          prev.addEventListener("click", () => show(idx - 1));
+          next.addEventListener("click", () => show(idx + 1));
+          thumbs.forEach((t, i) => t.addEventListener("click", () => show(i)));
+          // pointer drag
+          let startX = 0,
+            down = false;
+          slides.addEventListener("pointerdown", (e) => {
+            down = true;
+            startX = e.clientX;
+            slides.style.transition = "none";
+          });
+          window.addEventListener("pointermove", (e) => {
+            if (!down) return;
+            const dx = e.clientX - startX;
+            slides.style.transform = `translateX(${
+              -idx * 100 + (dx / slides.clientWidth) * 100
+            }%)`;
+          });
+          window.addEventListener("pointerup", (e) => {
+            if (!down) return;
+            down = false;
+            slides.style.transition = "";
+            const dx = e.clientX - startX;
+            if (Math.abs(dx) > 60) {
+              if (dx < 0) show(idx + 1);
+              else show(idx - 1);
+            } else show(idx);
+          });
+          show(0);
+        })();
+      </script>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <div class="about-container">
+          <div class="about-text">
+            <h2>About TechGadget</h2>
+            <p>
+              TechGadget is your premier destination for the latest in
+              electronics and technology. Founded in 2015, we've been providing
+              customers with cutting-edge gadgets at competitive prices.
+            </p>
+            <p>
+              Our mission is to make the latest technology accessible to
+              everyone. We carefully select each product in our inventory to
+              ensure quality, reliability, and value for our customers.
+            </p>
+            <div class="about-stats">
+              <div class="stat">
+                <i class="fas fa-users"></i>
+                <h3>500K+</h3>
+                <p>Satisfied Customers</p>
+              </div>
+              <div class="stat">
+                <i class="fas fa-star"></i>
+                <h3>4.8/5</h3>
+                <p>Average Rating</p>
+              </div>
+              <div class="stat">
+                <i class="fas fa-shopping-cart"></i>
+                <h3>10 Years</h3>
+                <p>Experience</p>
+              </div>
+            </div>
+          </div>
+          <div class="about-image">
+            <video src="img/ab.mp4" autoplay loop muted></video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>Dikkote Hara</h3>
+            <p>
+              Your one-stop shop for the latest electronics and tech gadgets. We
+              offer quality products at affordable prices with excellent
+              customer service.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+              <li><a href="#">Home</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#products">Products</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms & Conditions</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Contact Us</h3>
+            <ul class="footer-links">
+              <li>
+                <i class="fas fa-map-marker-alt"></i> Atote, Sidama
+                Hawassa
+              </li>
+              <li><i class="fas fa-phone"></i> +251 3732-8202</li>
+              <li><i class="fas fa-envelope"></i> taducosmo.com</li>
+              <li><i class="fas fa-clock"></i> Mon-Fri: 9am-1:30pm EST</li>
+            </ul>
+          </div>
+        </div>
+        <div class="copyright">
+          <p>&copy; 2025 DikkoteHara. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cart-modal">
+      <div class="cart-header">
+        <h2>Your Cart</h2>
+        <button class="close-cart" id="close-cart">&times;</button>
+      </div>
+      <div class="cart-items" id="cart-items">
+        <!-- Cart items will be dynamically added here -->
+      </div>
+      <div class="cart-summary">
+        <div class="cart-total">
+          <span>Total:</span>
+          <span class="cart-total-price" id="cart-total-price">$0.00</span>
+        </div>
+        <button class="btn btn-primary" style="width: 100%">Checkout</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
